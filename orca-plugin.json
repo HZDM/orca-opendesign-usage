@@ -1,0 +1,35 @@
+{
+  "manifestVersion": 2,
+  "id": "opendesign-usage",
+  "name": "OpenDesign Go",
+  "description": "OpenDesign Go quota and wallet balance",
+  "version": "0.3.0",
+  "license": "MIT",
+  "engines": { "orca": ">=1.4.248" },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "contributes": {
+    "panels": [
+      { "id": "usage", "title": "OpenDesign Go", "icon": "gauge", "entry": "src/panel.tsx", "ui": "components" }
+    ],
+    "commands": [
+      { "id": "opendesign.refresh", "title": "OpenDesign Go: Refresh quota" },
+      { "id": "opendesign.sidebar", "title": "OpenDesign Go: Toggle right sidebar", "action": "sidebar.right.toggle" }
+    ],
+    "settings": [
+      {
+        "key": "refreshSeconds",
+        "title": "自动刷新间隔（秒）",
+        "description": "两次自动额度查询之间的时间。",
+        "type": "integer",
+        "default": 300,
+        "minimum": 5
+      }
+    ],
+    "statusBarItems": [
+      { "id": "quota", "text": "OpenDesign Go", "icon": "gauge", "command": "opendesign.sidebar" }
+    ]
+  },
+  "capabilities": [{ "kind": "secrets:own" }, { "kind": "settings:own" }]
+}
