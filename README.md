@@ -11,10 +11,10 @@ Orca 状态栏从左到右显示 OpenDesign Go 的 5 小时和 7 天剩余额度
 打开 Orca，在运行桌面客户端的机器上执行：
 
 ```sh
-orca plugin install --environment local HZDM/orca-opendesign-usage@v0.3.1
+orca plugin install --environment local HZDM/orca-opendesign-usage@v0.3.2
 ```
 
-也可以从 [GitHub Release](https://github.com/HZDM/orca-opendesign-usage/releases/tag/v0.3.1) 下载 ZIP，解压后把上述安装命令中的仓库名换成插件文件夹路径。按 Orca 提示审核权限并重新执行它给出的批准命令，然后在右侧边栏打开 **OpenDesign Go**。
+也可以从 [GitHub Release](https://github.com/HZDM/orca-opendesign-usage/releases/tag/v0.3.2) 下载 ZIP，解压后把上述安装命令中的仓库名换成插件文件夹路径。按 Orca 提示审核权限并重新执行它给出的批准命令，然后在右侧边栏打开 **OpenDesign Go**。
 
 ## 登录与刷新
 
