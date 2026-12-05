@@ -21,7 +21,7 @@ test('worker refreshes on startup, applies the polling interval, keeps stale dat
       eligible: true, tier: 'go',
       windows: [18000, 604800].map(durationSeconds => ({
         durationSeconds, remainingCredits: '82', limitCredits: '100',
-        resetsAt: durationSeconds === 604800 ? new Date(Date.now() + 49.5 * 3600000).toISOString() : null
+        resetsAt: new Date(Date.now() + (durationSeconds === 604800 ? 49.5 : 4.5) * 3600000).toISOString()
       }))
     } })
   })
@@ -56,7 +56,9 @@ test('worker refreshes on startup, applies the polling interval, keeps stale dat
   const initial = await handlers.get('quota.refresh')()
   assert.equal(initial.snapshot.fiveHour.percent, 82)
   assert.equal(fetchMock.mock.callCount(), 3)
-  assert.match(statusUpdates.at(-1).text, /5h 82% \| 7d 82% \(2 days 1 hour to reset\)/)
+  assert.equal(statusUpdates.at(-1).text, '82% 4h 30m | 82% 2d 1h')
+  assert.match(statusUpdates.at(-1).tooltip, /5h 82% · 4 hours 30 minutes to reset/)
+  assert.match(statusUpdates.at(-1).tooltip, /7d 82% · 2 days 1 hour to reset/)
 
   status = 401
   const polled = nextUpdate()
@@ -65,6 +67,7 @@ test('worker refreshes on startup, applies the polling interval, keeps stale dat
   assert.equal(stale.snapshot, initial.snapshot)
   assert.match(stale.error, /未获授权/)
   assert.match(statusUpdates.at(-1).text, /已过期/)
+  assert.match(statusUpdates.at(-1).tooltip, /未获授权/)
   assert.match(await commands.get('opendesign.refresh')(), /未获授权/)
 
   refreshSeconds = 5

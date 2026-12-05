@@ -1,6 +1,6 @@
 # Orca OpenDesign Go 额度监控
 
-在 Orca 状态栏查看 OpenDesign Go 的 5 小时和 7 天剩余额度，以及 API 提供重置时间时的倒计时。右侧面板还会显示钱包余额和最后成功刷新时间。
+Orca 状态栏从左到右显示 OpenDesign Go 的 5 小时和 7 天剩余额度百分比及重置倒计时，例如 `82% 4h 19m | 64% 5d 21h`。右侧面板还会显示钱包余额和最后成功刷新时间。
 
 ![Orca 右侧额度面板与底部状态栏](https://raw.githubusercontent.com/HZDM/orca-opendesign-usage/master/assets/opendesign-usage-redacted.png)
 

@@ -95,15 +95,19 @@ export async function queryQuota(key, fetchImpl = fetch) {
   }
 }
 
-export function countdown(resetsAt, now) {
-  if (resetsAt === null) return '重置时间未返回'
-  if (resetsAt <= now) return '重置时间已到，等待刷新'
+export function countdown(resetsAt, now, compact = false) {
+  if (resetsAt === null) return compact ? '' : '重置时间未返回'
+  if (resetsAt <= now) return compact ? '0m' : '重置时间已到，等待刷新'
   const minutes = Math.ceil((resetsAt - now) / 60000)
   const days = Math.floor(minutes / 1440)
   const hours = Math.floor(minutes / 60) % 24
+  const remainingMinutes = minutes % 60
+  if (compact) {
+    if (days) return `${days}d ${hours}h`
+    return hours ? `${hours}h ${remainingMinutes}m` : `${remainingMinutes}m`
+  }
   const hourLabel = `${hours} ${hours === 1 ? 'hour' : 'hours'}`
   if (days) return `${days} ${days === 1 ? 'day' : 'days'} ${hourLabel} to reset`
-  const remainingMinutes = minutes % 60
   const minuteLabel = `${remainingMinutes} ${remainingMinutes === 1 ? 'minute' : 'minutes'}`
   return `${hours ? hourLabel + ' ' : ''}${minuteLabel} to reset`
 }

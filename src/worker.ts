@@ -26,16 +26,26 @@ export default function activate(orca) {
   async function publish() {
     if (!active) return
     const now = Date.now()
-    function quotaLabel(label, { percent, resetsAt }) {
-      const reset = resetsAt === null ? '' : ` (${countdown(resetsAt, now)})`
-      return `${label} ${percent}%${reset}`
+    let text = 'OpenDesign Go'
+    let tooltip = error ?? '在右侧 OpenDesign Go 面板配置 Control Key'
+    if (snapshot) {
+      const { fiveHour, weekly, refreshedAt } = snapshot
+      const quotas = [fiveHour, weekly].map(({ percent, resetsAt }) => {
+        const reset = countdown(resetsAt, now, true)
+        return reset ? `${percent}% ${reset}` : `${percent}%`
+      })
+      text = quotas.join(' | ') + (error ? ' · 已过期' : '')
+      tooltip = [
+        'OpenDesign Go',
+        `5h ${fiveHour.percent}% · ${countdown(fiveHour.resetsAt, now)}`,
+        `7d ${weekly.percent}% · ${countdown(weekly.resetsAt, now)}`,
+        new Date(refreshedAt).toLocaleString(),
+        error
+      ].filter(Boolean).join('\n')
     }
-    const text = snapshot
-      ? `OpenDesign Go | ${quotaLabel('5h', snapshot.fiveHour)} | ${quotaLabel('7d', snapshot.weekly)}${error ? ' · 已过期' : ''}`
-      : 'OpenDesign Go'
     orca.panels.post('quota.updated', state())
     await orca.host.call('statusBar.update', {
-      id: 'quota', text, tooltip: error ?? (snapshot ? new Date(snapshot.refreshedAt).toLocaleString() : '在右侧 OpenDesign Go 面板配置 Control Key')
+      id: 'quota', text, tooltip
     }).catch(() => {})
   }
 
