@@ -20,7 +20,8 @@ test('worker refreshes on startup, applies the polling interval, keeps stale dat
     return Response.json({ codingPlan: {
       eligible: true, tier: 'go',
       windows: [18000, 604800].map(durationSeconds => ({
-        durationSeconds, remainingCredits: '82', limitCredits: '100', resetsAt: null
+        durationSeconds, remainingCredits: '82', limitCredits: '100',
+        resetsAt: durationSeconds === 604800 ? new Date(Date.now() + 49.5 * 3600000).toISOString() : null
       }))
     } })
   })
@@ -55,7 +56,7 @@ test('worker refreshes on startup, applies the polling interval, keeps stale dat
   const initial = await handlers.get('quota.refresh')()
   assert.equal(initial.snapshot.fiveHour.percent, 82)
   assert.equal(fetchMock.mock.callCount(), 3)
-  assert.match(statusUpdates.at(-1).text, /5h 82% \| 7d 82%/)
+  assert.match(statusUpdates.at(-1).text, /5h 82% \| 7d 82% \(2 days 1 hour to reset\)/)
 
   status = 401
   const polled = nextUpdate()

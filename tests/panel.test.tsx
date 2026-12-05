@@ -20,7 +20,7 @@ test('panel shows quota, refreshes, and clears the masked input after saving', a
     assert.ok(view.find({ text: '82%' }))
     assert.ok(view.find({ text: '64%' }))
     assert.ok(view.find({ text: '$0.6375' }))
-    assert.ok(view.find({ text: /后重置/ }))
+    assert.ok(view.find({ text: /to reset/ }))
     await view.press({ text: '刷新' })
     assert.ok(view.find({ text: /数据已过期/ }))
     const key = { label: '更换 Control Key' }

@@ -53,7 +53,8 @@ test('rejects bad authentication, incomplete windows, and wrong workspace', asyn
 })
 
 test('uses the actual reset timestamp without inventing times or resetting quota', () => {
-  assert.equal(countdown(Date.parse(RESET), Date.parse(RESET) - 90000000), '1 天 1 小时 0 分钟后重置')
+  assert.equal(countdown(Date.parse(RESET), Date.parse(RESET) - 90000000), '1 day 1 hour to reset')
+  assert.equal(countdown(Date.parse(RESET), Date.parse(RESET) - 7260000), '2 hours 1 minute to reset')
   assert.equal(countdown(Date.parse(RESET), Date.parse(RESET)), '重置时间已到，等待刷新')
   assert.equal(countdown(null, 0), '重置时间未返回')
 })

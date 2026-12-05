@@ -1,6 +1,6 @@
 # Orca OpenDesign Go 额度监控
 
-在 Orca 状态栏查看 OpenDesign Go 的 5 小时和 7 天剩余额度。右侧面板还会显示各窗口的重置倒计时、钱包余额和最后成功刷新时间。
+在 Orca 状态栏查看 OpenDesign Go 的 5 小时和 7 天剩余额度，以及 API 提供重置时间时的倒计时。右侧面板还会显示钱包余额和最后成功刷新时间。
 
 ![Orca 右侧额度面板与底部状态栏](https://raw.githubusercontent.com/HZDM/orca-opendesign-usage/master/assets/opendesign-usage-redacted.png)
 
@@ -11,10 +11,10 @@
 打开 Orca，在运行桌面客户端的机器上执行：
 
 ```sh
-orca plugin install --environment local HZDM/orca-opendesign-usage@v0.3.0
+orca plugin install --environment local HZDM/orca-opendesign-usage@v0.3.1
 ```
 
-也可以从 [GitHub Release](https://github.com/HZDM/orca-opendesign-usage/releases/tag/v0.3.0) 下载 ZIP，解压后把上述安装命令中的仓库名换成插件文件夹路径。按 Orca 提示审核权限并重新执行它给出的批准命令，然后在右侧边栏打开 **OpenDesign Go**。
+也可以从 [GitHub Release](https://github.com/HZDM/orca-opendesign-usage/releases/tag/v0.3.1) 下载 ZIP，解压后把上述安装命令中的仓库名换成插件文件夹路径。按 Orca 提示审核权限并重新执行它给出的批准命令，然后在右侧边栏打开 **OpenDesign Go**。
 
 ## 登录与刷新
 

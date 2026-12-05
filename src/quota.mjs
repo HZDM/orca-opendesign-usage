@@ -101,5 +101,9 @@ export function countdown(resetsAt, now) {
   const minutes = Math.ceil((resetsAt - now) / 60000)
   const days = Math.floor(minutes / 1440)
   const hours = Math.floor(minutes / 60) % 24
-  return `${days ? days + ' 天 ' : ''}${hours ? hours + ' 小时 ' : ''}${minutes % 60} 分钟后重置`
+  const hourLabel = `${hours} ${hours === 1 ? 'hour' : 'hours'}`
+  if (days) return `${days} ${days === 1 ? 'day' : 'days'} ${hourLabel} to reset`
+  const remainingMinutes = minutes % 60
+  const minuteLabel = `${remainingMinutes} ${remainingMinutes === 1 ? 'minute' : 'minutes'}`
+  return `${hours ? hourLabel + ' ' : ''}${minuteLabel} to reset`
 }

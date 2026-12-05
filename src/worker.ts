@@ -1,4 +1,4 @@
-import { normalizeKey, queryQuota } from './quota.mjs'
+import { countdown, normalizeKey, queryQuota } from './quota.mjs'
 import { startLogin, waitForLogin } from './login.mjs'
 
 const SECRET = 'controlKey'
@@ -25,8 +25,13 @@ export default function activate(orca) {
 
   async function publish() {
     if (!active) return
+    const now = Date.now()
+    function quotaLabel(label, { percent, resetsAt }) {
+      const reset = resetsAt === null ? '' : ` (${countdown(resetsAt, now)})`
+      return `${label} ${percent}%${reset}`
+    }
     const text = snapshot
-      ? `OpenDesign Go | 5h ${snapshot.fiveHour.percent}% | 7d ${snapshot.weekly.percent}%${error ? ' · 已过期' : ''}`
+      ? `OpenDesign Go | ${quotaLabel('5h', snapshot.fiveHour)} | ${quotaLabel('7d', snapshot.weekly)}${error ? ' · 已过期' : ''}`
       : 'OpenDesign Go'
     orca.panels.post('quota.updated', state())
     await orca.host.call('statusBar.update', {
